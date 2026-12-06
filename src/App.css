@@ -1,70 +1,102 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Gravitas+One&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+@import "tailwindcss";
 
-body{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background-color: #0a0a0a;
-    font-family: "Poppins", sans-serif;
-    color: white;
-}
-img{
-  height: 200px;
-  cursor: pointer;
-  transition: all 0.3s ease-in-out;
-}
-img:hover{
-    transform: scale(1.05);
-    outline: 2px solid var(--color-yellow);
-}
-/* Hide the range input thumb */
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 0;
-  height: 0;
-  background: transparent;
+html {
+  scroll-behavior: smooth;
 }
 
-input[type="range"]::-moz-range-thumb {
-  width: 0;
-  height: 0;
-  background: transparent;
-  border: none;
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #030303;
+  font-family: "Poppins", sans-serif;
+  color: #f3f4f6;
+  overflow-x: hidden;
+  position: relative;
+  will-change: transform, opacity;
 }
 
-input[type="range"]::-ms-thumb {
-  width: 0;
-  height: 0;
-  background: transparent;
-  border: none;
+/* Modern Glowing Radial Backgrounds */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(255, 221, 87, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255, 221, 87, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
 }
 
-@theme{
-    --color-blue: #0087ca;
-    --color-dark: #002b45;
-    --color-yellow: #ffdd57;
-    --color-red: #e03c31;
-    --color-black:#0a0a0a;
-    --font-poppins: 'Poppins', serif;
-    --font-outfit: 'Outfit', serif;
-    --font-zalando: 'Zalando Sans Expanded', serif;
-    --font-montserrat: 'Montserrat', serif;
-    --font-inter: 'Inter', serif;
-    --font-bree: "Bree Serif", serif;
-    --font-gravitas: "Gravitas One", serif;
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-yellow);
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Blinking Cursor for Typewriter */
+.cursor-blink {
+  animation: blink 0.8s step-end infinite;
+  color: var(--color-yellow);
+}
+
+@keyframes blink {
+  from, to { color: transparent }
+  50% { color: var(--color-yellow) }
+}
+
+@theme {
+  --color-blue: #0087ca;
+  --color-dark: #002b45;
+  --color-yellow: #ffdd57;
+  --color-red: #e03c31;
+  --color-black: #0a0a0a;
+  --font-poppins: 'Poppins', serif;
+  --font-outfit: 'Outfit', serif;
+  --font-zalando: 'Zalando Sans Expanded', serif;
+  --font-montserrat: 'Montserrat', serif;
+  --font-inter: 'Inter', serif;
+  --font-bree: "Bree Serif", serif;
+  --font-gravitas: "Gravitas One", serif;
+}
 
 @layer utilities {
-  .menu-hover{
+  .menu-hover {
     @apply w-[75%] text-center text-white mx-2 hover:bg-yellow rounded-2xl p-4 hover:text-black transition-all ease-in-out duration-300;
   }
-
+  .glass-panel {
+    background: rgba(18, 18, 18, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .glass-panel-hover {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-panel-hover:hover {
+    background: rgba(18, 18, 18, 0.75);
+    border-color: rgba(255, 221, 87, 0.2);
+    box-shadow: 0 10px 30px -10px rgba(255, 221, 87, 0.05);
+  }
 }
-
-
 
 .line_effect {
   position: relative; 
